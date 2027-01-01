@@ -6,7 +6,7 @@ pipeline {
         jdk 'JDK25'
     }
     stages {
-        stage('Checkout') {
+        stage('Checkout dev') {
             steps {
                 checkout scm
             }
