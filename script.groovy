@@ -9,7 +9,6 @@ def buildImage() {
         sh "docker build -t joeynovember/demo-app:jma-${BUILD_NUMBER} ."
         sh "echo $PASS | docker login -u $USER --password-stdin"
         sh "docker push joeynovember/demo-app:jma-${BUILD_NUMBER}"
-
     }
 } 
 
