@@ -9,6 +9,7 @@ pipeline {
         stage('Checkout dev') {
             steps {
                 checkout scm
+                echo "Executing pipeline for branch $BRANCH_NAME"
             }
         }
 
@@ -39,6 +40,11 @@ pipeline {
             }
         }
         stage("build jar") {
+            when{
+              expression{
+                BRANCH_NAME == "main"
+              }
+            }
             steps {
                 script {
                     echo "building jar"
@@ -47,6 +53,11 @@ pipeline {
             }
         }
         stage("build image") {
+            when{
+              expression{
+                BRANCH_NAME == "main"
+              }
+            }
             steps {
                 script {
                     echo "building image"
@@ -55,6 +66,11 @@ pipeline {
             }
         }
         stage("deploy") {
+            when{
+              expression{
+                BRANCH_NAME == "main"
+              }
+            }
             steps {
                 script {
                     echo "deploying"
