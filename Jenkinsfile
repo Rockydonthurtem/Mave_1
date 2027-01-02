@@ -12,7 +12,6 @@ pipeline {
                 echo "Executing pipeline for branch $BRANCH_NAME"
             }
         }
-
         stage('Java Version') {
             steps {
                 sh 'java -version'
@@ -33,11 +32,11 @@ pipeline {
             }
         }
         stage("init") {
-            steps {
+         /*    steps {
                 script {
                     gv = load "script.groovy"
                 }
-            }
+            } */
         }
         stage("build jar") {
             when{
