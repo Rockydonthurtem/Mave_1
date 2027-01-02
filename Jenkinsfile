@@ -34,13 +34,13 @@ pipeline {
                 sh 'mvn test'
             }
         }
-        stage("init") {
+/*         stage("init") {
             steps {
                 script {
                     gv = load "script.groovy"
                 }
             }
-        }
+        } */
         stage("build jar") {
             when{
               expression{
