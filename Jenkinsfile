@@ -32,11 +32,11 @@ pipeline {
             }
         }
         stage("init") {
-         /*    steps {
+       steps {
                 script {
                     gv = load "script.groovy"
                 }
-            } */
+            }
         }
         stage("build jar") {
             when{
