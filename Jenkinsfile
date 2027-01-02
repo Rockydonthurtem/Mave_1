@@ -8,8 +8,7 @@ pipeline {
         jdk 'JDK25'
     }
     stages {
-        stage('
-         dev') {
+        stage('dev') {
             steps {
                 checkout scm
                 echo "Executing pipeline for branch $BRANCH_NAME"
