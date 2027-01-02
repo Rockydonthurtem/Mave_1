@@ -1,6 +1,3 @@
-#!/user/bin/env groovy
-@Library('jenkins-shared-library')
-
 def gv
 
 pipeline {
@@ -9,9 +6,10 @@ pipeline {
         jdk 'JDK25'
     }
     stages {
-        stage('Checkout main') {
+        stage('Checkout') {
             steps {
                 checkout scm
+                echo "Executing pipeline for branch $BRANCH_NAME"
             }
         }
 
@@ -42,22 +40,37 @@ pipeline {
             }
         }
         stage("build jar") {
+            when{
+              expression{
+                BRANCH_NAME == "main"
+              }
+            }
             steps {
                 script {
                     echo "building jar"
-                    buildJar()
+                    gv.buildJar()
                 }
             }
         }
         stage("build image") {
+            when{
+              expression{
+                BRANCH_NAME == "main"
+              }
+            }
             steps {
-                script {`
+                script {
                     echo "building image"
-                    buildImage()
+                    gv.buildImage()
                 }
             }
         }
         stage("deploy") {
+            when{
+              expression{
+                BRANCH_NAME == "main"
+              }
+            }
             steps {
                 script {
                     echo "deploying"
