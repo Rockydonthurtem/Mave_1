@@ -1,12 +1,15 @@
-def gv
+#!/user/bin/env groovy
 
+@Library('jenkins-shared-library')
+def gv
 pipeline {
     agent any
     tools {
         jdk 'JDK25'
     }
     stages {
-        stage('Checkout dev') {
+        stage('
+         dev') {
             steps {
                 checkout scm
                 echo "Executing pipeline for branch $BRANCH_NAME"
@@ -48,7 +51,8 @@ pipeline {
             steps {
                 script {
                     echo "building jar"
-                    gv.buildJar()
+                    //gv.buildJar()
+                    buildJar()
                 }
             }
         }
@@ -61,7 +65,8 @@ pipeline {
             steps {
                 script {
                     echo "building image"
-                    gv.buildImage()
+                   // gv.buildImage()
+                   buildImage()
                 }
             }
         }
